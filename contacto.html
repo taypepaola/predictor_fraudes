@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="contacto-container">
+    <h2 class="titulo">📬 Contáctanos</h2>
+    <p class="subtitulo">Estamos aquí para ayudarte. Elige tu método de contacto preferido.</p>
+
+    <div class="info-contacto">
+        <div class="contacto-item">
+            <h3>📍 Dirección</h3>
+            <p>Calle Senati 123, Piso 5<br>Rio Negro, Peru</p>
+        </div>
+
+        <div class="contacto-item">
+            <h3>📞 Teléfono</h3>
+            <p>+51 900 123 456<br>Lun - Vie: 9:00 - 18:00</p>
+        </div>
+
+        <div class="contacto-item">
+            <h3>✉️ Correo Electrónico</h3>
+            <p><a href="mailto:contacto@bancopaolita.com">atencion@bancopaolita.com</a></p>
+        </div>
+
+        <div class="contacto-item">
+            <h3>💬 Chat en Línea</h3>
+            <p>Disponible en horario comercial.<br>Haz clic en el ícono de chat abajo a la derecha.</p>
+        </div>
+    </div>
+
+    <div class="formulario-contacto">
+        <h3>📝 Envíanos un mensaje</h3>
+        <form>
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" placeholder="tuemail@ejemplo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" rows="5" placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

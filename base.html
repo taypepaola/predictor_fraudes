@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Paolita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='prestamo.css') }}">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">🏦 Banco Paolita</div>
+        <ul class="nav-links">
+            <li><a href="/" class="{% if active_page == 'inicio' %}active{% endif %}">Inicio</a></li>
+            <li><a href="/prestamo" class="{% if active_page == 'prestamo' %}active{% endif %}">Simulación de Préstamo</a></li>
+            <li><a href="/productos" class="{% if active_page == 'productos' %}active{% endif %}">Productos</a></li>
+            <li><a href="/nosotros" class="{% if active_page == 'nosotros' %}active{% endif %}">Nosotros</a></li>
+            <li><a href="/contacto" class="{% if active_page == 'contacto' %}active{% endif %}">Contacto</a></li>
+            <li><a href="/login" class="{% if active_page == 'login' %}active{% endif %}">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

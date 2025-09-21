@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="titulo">Nuestros Productos</h2>
+
+<div class="productos-grid">
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/ahorros.jpg') }}" alt="Cuenta de Ahorros">
+        <h3>💰 Cuenta de Ahorros</h3>
+        <p>Ahorra de manera segura con tasas competitivas.</p>
+        <button>Ver más</button>
+    </div>
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/hipoteca.jpg') }}" alt="Crédito Hipotecario">
+        <h3>🏠 Crédito Hipotecario</h3>
+        <p>Financia tu vivienda con plazos de hasta 20 años.</p>
+        <button>Ver más</button>
+    </div>
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/tarjeta.jpg') }}" alt="Tarjeta de Crédito">
+        <h3>💳 Tarjeta de Crédito</h3>
+        <p>Obtén beneficios, puntos y compras sin interés.</p>
+        <button>Ver más</button>
+    </div>
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/inversiones.jpg') }}" alt="Inversiones">
+        <h3>📈 Inversiones</h3>
+        <p>Haz crecer tu dinero con fondos seguros.</p>
+        <button>Ver más</button>
+    </div>
+</div>
+{% endblock %}

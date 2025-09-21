@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='prestamo.css') }}">
+{% endblock %}
+{% block content %}
+<h2>Simulación de Préstamo</h2>
+
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="POST" class="formulario">
+    <label>Edad (18-70 años):</label>
+    <input type="number" name="edad" min="18" max="70" required>
+
+    <label>Ingreso mensual (1000 - 8000 soles):</label>
+    <input type="number" name="ingreso" min="1000" max="8000" required>
+
+    <label>Monto préstamo (500 - 50000 soles):</label>
+    <input type="number" name="monto" min="500" max="50000" required>
+
+    <label>Plazo en meses:</label>
+    <select name="plazo" required>
+        <option value="12">12</option>
+        <option value="24">24</option>
+        <option value="36">36</option>
+        <option value="48">48</option>
+        <option value="60">60</option>
+    </select>
+
+    <label>Historial crédito:</label>
+    <select name="historial" required>
+        <option value="Bueno">Bueno</option>
+        <option value="Regular">Regular</option>
+        <option value="Malo">Malo</option>
+    </select>
+
+    <label>Gastos básicos mensuales (500 - 3000 soles):</label>
+    <input type="number" name="gastos" min="500" max="3000" required>
+
+    <label>¿Tiene trabajo fijo?</label>
+    <select name="trabajo" required>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+    </select>
+
+    <label>Interés mensual (%) (1.0 - 5.0):</label>
+    <input type="number" name="interes" step="0.01" min="1.0" max="5.0" required>
+
+    <button type="submit" class="btn">Predecir</button>
+</form>
+
+{% if resultado %}
+<div class="resultado">
+    <h3>Resultado de la predicción</h3>
+    <p><strong>Estado:</strong> {{ resultado.estado }}</p>
+    <p><strong>Confianza:</strong> {{ resultado.confianza }}%</p>
+    <p><strong>Monto total a pagar:</strong> S/ {{ resultado.monto_total }}</p>
+    <p><strong>Cuota mensual:</strong> S/ {{ resultado.cuota_mensual }}</p>
+    <p><strong>Dinero sobrante:</strong> S/ {{ resultado.dinero_sobrante }}</p>
+    {% if resultado.dinero_sobrante < 0 %}
+        <p class="alerta">⚠️ Atención: No alcanza para cubrir gastos y cuota mensual.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
